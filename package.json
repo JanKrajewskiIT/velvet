@@ -28,6 +28,7 @@
     "build": "npm run build:packages",
     "build:packages": "npm run build -w @jankrajewskiit/reactive -w @jankrajewskiit/i18n -w @jankrajewskiit/auth && npm run build -w @jankrajewskiit/ui && npm run build -w @jankrajewskiit/data && npm run build:release -w @jankrajewskiit/demo",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "typecheck:packages": "npm run typecheck -w @jankrajewskiit/configs -w @jankrajewskiit/reactive -w @jankrajewskiit/i18n -w @jankrajewskiit/auth -w @jankrajewskiit/ui -w @jankrajewskiit/data -w @jankrajewskiit/demo"
+    "typecheck:packages": "npm run typecheck -w @jankrajewskiit/configs -w @jankrajewskiit/reactive -w @jankrajewskiit/i18n -w @jankrajewskiit/auth -w @jankrajewskiit/ui -w @jankrajewskiit/data -w @jankrajewskiit/demo",
+    "verify": "npm run verify -w @jankrajewskiit/configs && npm run verify -w @jankrajewskiit/reactive && npm run verify -w @jankrajewskiit/i18n && npm run verify -w @jankrajewskiit/auth && npm run verify -w @jankrajewskiit/ui && npm run verify -w @jankrajewskiit/data && npm run verify -w @jankrajewskiit/demo"
   }
 }

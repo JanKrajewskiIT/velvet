@@ -20,6 +20,9 @@ Install with npm workspaces from this root. Workspace packages resolve locally, 
 npm install
 npm run build
 npm run typecheck
+npm run verify
 ```
+
+Pull requests and pushes to `main` run `.github/workflows/ci.yml`, which installs the workspace once and then runs each package `verify` script.
 
 The demo package in this workspace uses Solid 2 and the 3.31 library line. That upgrade lives only on this monorepo branch.
