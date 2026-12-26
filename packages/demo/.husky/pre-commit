@@ -1,0 +1,3 @@
+hook_dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+project_root="$(CDPATH= cd -- "$hook_dir/.." && pwd)"
+. "$project_root/node_modules/@jankrajewskiit/configs/husky/pre-commit.sh"

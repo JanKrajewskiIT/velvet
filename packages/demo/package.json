@@ -1,0 +1,76 @@
+{
+  "name": "@jankrajewskiit/demo",
+  "version": "3.21.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JanKrajewskiIT/velvetdemo.git"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "vite --force",
+    "build": "tsc -b && vite build && npm run performance:report && npm run build:spa",
+    "build:release": "tsc -b && vite build && npm run build:spa",
+    "performance:report": "configs-bundle-report",
+    "preview": "vite preview",
+    "verify": "npm run toolchain && npm run editor:check && npm run format:check && npm run lint && npm run quality:check && npm run lint:css && npm run build",
+    "typecheck": "tsc -b",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:css": "stylelint \"src/**/*.css\" --max-warnings 0",
+    "lint:css:fix": "stylelint \"src/**/*.css\" --fix --max-warnings 0",
+    "prepare": "husky",
+    "toolchain": "configs-toolchain",
+    "audit:deps": "configs-audit",
+    "prebuild": "npm run toolchain",
+    "build:spa": "configs-spa",
+    "verify:container": "node .deployment/spa/verify-spa.mjs velvet-spa:verified",
+    "editor:sync": "configs-editor --write",
+    "editor:check": "configs-editor",
+    "predev": "npm run toolchain",
+    "prepreview": "npm run toolchain",
+    "deps:check": "knip --no-exit-code --reporter json",
+    "deps:strict": "configs-unused",
+    "architecture:check": "configs-architecture",
+    "duplicates:report": "configs-duplicates",
+    "quality:check": "npm run architecture:check && npm run duplicates:report && npm run deps:strict"
+  },
+  "dependencies": {
+    "@jankrajewskiit/auth": "^3.31.0",
+    "@jankrajewskiit/data": "^3.31.1",
+    "@jankrajewskiit/i18n": "^3.31.0",
+    "@jankrajewskiit/ui": "^3.31.1",
+    "@solidjs/web": "^2.0.3",
+    "lightweight-charts": "^5.3.0",
+    "oidc-client-ts": "^3.5.0",
+    "solid-js": "^2.0.3"
+  },
+  "devDependencies": {
+    "@jankrajewskiit/configs": "^3.31.0",
+    "@types/node": "^26.6.6",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "dependency-cruiser": "^18.9.0",
+    "eslint": "^10.15.0",
+    "husky": "^9.1.7",
+    "jscpd": "~5.4.3",
+    "knip": "^6.48.0",
+    "lint-staged": "^17.6.2",
+    "prettier": "^3.10.1",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard": "^41.1.0",
+    "typescript": "npm:@typescript/typescript6@~6.0.2",
+    "vite": "^8.3.8",
+    "web-vitals": "^6.2.3"
+  },
+  "packageManager": "npm@12.2.2",
+  "overrides": {
+    "eslint": "$eslint",
+    "minimatch": "^11.0.1"
+  }
+}

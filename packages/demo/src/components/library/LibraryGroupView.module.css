@@ -1,0 +1,60 @@
+.group {
+  padding-bottom: 88px;
+  min-height: 60vh;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: end;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.heading {
+  min-width: 0;
+}
+
+.number {
+  font-size: 64px;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}
+
+.count {
+  white-space: nowrap;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.blurb {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+
+.loading {
+  margin: 0;
+}
+
+@media (width <= 720px) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .count {
+    grid-column: 2;
+  }
+}

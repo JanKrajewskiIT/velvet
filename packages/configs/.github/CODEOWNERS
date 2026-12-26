@@ -1,0 +1,19 @@
+*                      @jankrajewskiit
+eslint/                @jankrajewskiit
+vite/                  @jankrajewskiit
+stylelint/             @jankrajewskiit
+prettier/              @jankrajewskiit
+tsconfig/              @jankrajewskiit
+nginx/                 @jankrajewskiit
+husky/                 @jankrajewskiit
+lint-staged/            @jankrajewskiit
+.github/workflows/     @jankrajewskiit
+.github/dependabot.yml @jankrajewskiit
+specs/                 @jankrajewskiit/.github/workflows/ @JanKrajewskiIT
+/.github/dependabot.yml @JanKrajewskiIT
+/security/ @JanKrajewskiIT
+/scripts/ @JanKrajewskiIT
+/deploy/ @JanKrajewskiIT
+/.gitleaks* @JanKrajewskiIT
+/.semgrep* @JanKrajewskiIT
+/SECURITY.md @JanKrajewskiIT

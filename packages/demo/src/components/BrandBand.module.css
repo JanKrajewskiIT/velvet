@@ -1,0 +1,86 @@
+.band {
+  background: var(--velvet-700);
+  color: var(--on-color-fg);
+  padding: 96px 0 0;
+  overflow: hidden;
+}
+
+.overline {
+  color: var(--on-color-muted);
+}
+
+.top {
+  composes: wrap from '../styles/shared.module.css';
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 64px;
+}
+
+.hex {
+  font-size: clamp(72px, 12vw, 180px);
+  line-height: 0.85;
+  margin: 20px 0 0;
+}
+
+.description {
+  max-width: 26em;
+  color: var(--on-color-muted);
+  margin: 0;
+}
+
+.ramp {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  height: 220px;
+}
+
+.step {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 16px 14px;
+  position: relative;
+  color: var(--on-color-fg);
+}
+
+.stepValue,
+.stepCaption {
+  color: inherit;
+}
+
+.step.light {
+  color: var(--velvet-900);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--on-color-fg);
+  outline-offset: -4px;
+}
+
+.step.light:focus-visible {
+  outline-color: var(--velvet-900);
+}
+
+.brandTag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  opacity: 0.8;
+}
+
+@media (width <= 720px) {
+  .ramp {
+    height: 160px;
+  }
+
+  .stepCaption {
+    display: none;
+  }
+}

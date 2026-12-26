@@ -1,0 +1,97 @@
+.root {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--control-height-xs) minmax(0, 1fr) var(--space-7) auto;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-height: var(--option-height);
+  padding: 0 var(--space-2) 0 var(--space-1);
+  border-radius: var(--option-radius);
+  transition:
+    background-color var(--motion-fast),
+    opacity var(--motion-fast);
+
+  &:hover {
+    background: var(--option-bg-active);
+  }
+
+  &:hover .pin {
+    opacity: 1;
+  }
+
+  &[data-pinned] .name {
+    font-weight: var(--type-label-weight);
+  }
+
+  & .grip {
+    width: var(--control-height-xs);
+
+    --glyph-size: var(--size-icon-sm);
+
+    &:hover {
+      background: none;
+    }
+
+    &:disabled {
+      cursor: default;
+      color: var(--fg-tertiary);
+    }
+  }
+
+  &[data-pinned]:hover {
+    background: var(--bg-raised);
+  }
+
+  &[data-dragging] {
+    opacity: 0.4;
+  }
+
+  &[data-drop='above']::before,
+  &[data-drop='below']::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--space-2);
+    height: var(--border-width-thick);
+    border-radius: var(--radius-2xs);
+    background: var(--action-primary);
+  }
+
+  &[data-drop='above']::before {
+    top: calc(-1 * var(--border-width));
+  }
+
+  &[data-drop='below']::after {
+    bottom: calc(-1 * var(--border-width));
+  }
+}
+
+.name {
+  min-width: 0;
+}
+
+.pin {
+  opacity: 0;
+  transition:
+    opacity var(--motion-fast),
+    color var(--motion-fast),
+    background-color var(--motion-fast);
+
+  &:focus-visible,
+  &[aria-pressed='true'] {
+    opacity: 1;
+  }
+
+  &[aria-pressed='true'] {
+    --button-context-ghost-fg: var(--fg-brand);
+  }
+
+  &:disabled:not([aria-pressed='true']) {
+    opacity: 0;
+  }
+}
+
+@media (hover: none) {
+  .pin {
+    opacity: 1;
+  }
+}
