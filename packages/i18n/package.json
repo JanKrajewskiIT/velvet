@@ -1,6 +1,6 @@
 {
   "name": "@jankrajewskiit/i18n",
-  "version": "3.31.0",
+  "version": "3.31.1",
   "description": "Type-safe, reactive internationalization for SolidJS.",
   "type": "module",
   "license": "MIT",
@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@jankrajewskiit/configs": "^3.31.0",
+    "@jankrajewskiit/configs": "*",
     "@solidjs/web": "^2.0.3",
     "@types/node": "^26.6.6",
     "@typescript/native": "npm:typescript@^7.0.2",

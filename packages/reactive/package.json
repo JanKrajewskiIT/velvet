@@ -1,6 +1,6 @@
 {
   "name": "@jankrajewskiit/reactive",
-  "version": "3.31.0",
+  "version": "3.31.1",
   "description": "Headless SolidJS primitives for HTTP, queries, mutations, and reactive stores.",
   "keywords": [
     "solidjs",
@@ -62,7 +62,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@jankrajewskiit/configs": "^3.31.0",
+    "@jankrajewskiit/configs": "*",
     "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^10.15.0",
     "husky": "^9.1.7",

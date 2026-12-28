@@ -6,11 +6,11 @@ npm workspace for the Velvet SolidJS packages.
 | --- | --- | --- |
 | `packages/ui` | `@jankrajewskiit/ui` | 3.31.1 |
 | `packages/data` | `@jankrajewskiit/data` | 3.31.1 |
-| `packages/auth` | `@jankrajewskiit/auth` | 3.31.0 |
-| `packages/i18n` | `@jankrajewskiit/i18n` | 3.31.0 |
-| `packages/reactive` | `@jankrajewskiit/reactive` | 3.31.0 |
-| `packages/configs` | `@jankrajewskiit/configs` | 3.31.0 |
-| `packages/demo` | `@jankrajewskiit/demo` | 3.21.0 |
+| `packages/auth` | `@jankrajewskiit/auth` | 3.31.1 |
+| `packages/i18n` | `@jankrajewskiit/i18n` | 3.31.1 |
+| `packages/reactive` | `@jankrajewskiit/reactive` | 3.31.1 |
+| `packages/configs` | `@jankrajewskiit/configs` | 3.31.1 |
+| `packages/demo` | `@jankrajewskiit/demo` | 3.31.1 |
 
 Keycloak and Traefik stay in their own repositories.
 
