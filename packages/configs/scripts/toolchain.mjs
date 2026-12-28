@@ -11,10 +11,10 @@ if (process.versions.node.split('.')[0] !== nodeMajor) {
   throw new Error(`Use Node.js ${nodeMajor} (.nvmrc); current version is ${process.versions.node}.`);
 }
 if (!process.argv.includes('--node-only')) {
-  const npmVersion = /^npm@(\d+\.\d+\.\d+)$/u.exec(manifest.packageManager)?.[1];
-  if (!npmVersion) throw new Error('packageManager must specify an exact npm version.');
-  const actualVersion = /^npm\/([^ ]+)/u.exec(process.env.npm_config_user_agent ?? '')?.[1];
-  if (actualVersion !== npmVersion) {
-    throw new Error(`Use npm ${npmVersion} (packageManager); run npm install --global npm@${npmVersion}.`);
+  const pnpmVersion = /^pnpm@(\d+\.\d+\.\d+)$/u.exec(manifest.packageManager)?.[1];
+  if (!pnpmVersion) throw new Error('packageManager must specify an exact pnpm version.');
+  const actualVersion = /^pnpm\/([^ ]+)/u.exec(process.env.npm_config_user_agent ?? '')?.[1];
+  if (actualVersion !== pnpmVersion) {
+    throw new Error(`Use pnpm ${pnpmVersion} (packageManager); run npm install --global pnpm@${pnpmVersion}.`);
   }
 }

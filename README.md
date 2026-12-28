@@ -1,6 +1,6 @@
 # Velvet
 
-npm workspace for the Velvet SolidJS packages.
+pnpm workspace for the Velvet SolidJS packages. Shared external dependency versions live in the default catalog in `pnpm-workspace.yaml`. Internal `@jankrajewskiit` packages resolve from the workspace with `workspace:*`.
 
 | Directory | Package | Version |
 | --- | --- | --- |
@@ -14,15 +14,15 @@ npm workspace for the Velvet SolidJS packages.
 
 Keycloak and Traefik stay in their own repositories.
 
-Install with npm workspaces from this root. Workspace packages resolve locally, so a GitHub Packages token is only needed when a dependency is missing from the workspace.
+Install with pnpm from this root. Workspace packages resolve locally, so a GitHub Packages token is only needed when a dependency is missing from the workspace.
 
 ```bash
-npm install
-npm run build
-npm run typecheck
-npm run verify
+pnpm install
+pnpm run build
+pnpm run typecheck
+pnpm run verify
 ```
 
-Pull requests and pushes to `main` run `.github/workflows/ci.yml`, which installs the workspace once and then runs each package `verify` script.
+Pull requests and pushes to `main` run `.github/workflows/ci.yml`, which installs the workspace once with pnpm and then runs each package `verify` script.
 
 The demo package in this workspace uses Solid 2 and the 3.31 library line. That upgrade lives only on this monorepo branch.

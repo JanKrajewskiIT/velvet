@@ -1,34 +1,25 @@
 {
   "name": "velvet",
   "private": true,
-  "description": "Velvet npm workspace for the UI, data, auth, i18n, reactive, configs, and demo packages.",
+  "description": "Velvet pnpm workspace for the UI, data, auth, i18n, reactive, configs, and demo packages.",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/JanKrajewskiIT/velvet.git"
   },
-  "packageManager": "npm@12.2.2",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=26"
   },
-  "workspaces": [
-    "packages/*"
-  ],
-  "overrides": {
-    "solid-js": "2.0.3",
-    "@solidjs/web": "2.0.3",
-    "@solidjs/signals": "2.0.3",
-    "@typescript/native": "npm:typescript@7.0.2"
-  },
   "devDependencies": {
-    "@solidjs/web": "2.0.3",
-    "solid-js": "2.0.3"
+    "@solidjs/web": "catalog:",
+    "solid-js": "catalog:"
   },
   "scripts": {
-    "build": "npm run build:packages",
-    "build:packages": "npm run build -w @jankrajewskiit/reactive -w @jankrajewskiit/i18n -w @jankrajewskiit/auth && npm run build -w @jankrajewskiit/ui && npm run build -w @jankrajewskiit/data && npm run build:release -w @jankrajewskiit/demo",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "typecheck:packages": "npm run typecheck -w @jankrajewskiit/configs -w @jankrajewskiit/reactive -w @jankrajewskiit/i18n -w @jankrajewskiit/auth -w @jankrajewskiit/ui -w @jankrajewskiit/data -w @jankrajewskiit/demo",
-    "verify": "npm run verify -w @jankrajewskiit/configs && npm run verify -w @jankrajewskiit/reactive && npm run verify -w @jankrajewskiit/i18n && npm run verify -w @jankrajewskiit/auth && npm run verify -w @jankrajewskiit/ui && npm run verify -w @jankrajewskiit/data && npm run verify -w @jankrajewskiit/demo"
+    "build": "pnpm run build:packages",
+    "build:packages": "pnpm --filter @jankrajewskiit/reactive build && pnpm --filter @jankrajewskiit/i18n build && pnpm --filter @jankrajewskiit/auth build && pnpm --filter @jankrajewskiit/ui build && pnpm --filter @jankrajewskiit/data build && pnpm --filter @jankrajewskiit/demo build:release",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "typecheck:packages": "pnpm --filter @jankrajewskiit/configs --filter @jankrajewskiit/reactive --filter @jankrajewskiit/i18n --filter @jankrajewskiit/auth --filter @jankrajewskiit/ui --filter @jankrajewskiit/data --filter @jankrajewskiit/demo typecheck",
+    "verify": "pnpm --filter @jankrajewskiit/configs verify && pnpm --filter @jankrajewskiit/reactive verify && pnpm --filter @jankrajewskiit/i18n verify && pnpm --filter @jankrajewskiit/auth verify && pnpm --filter @jankrajewskiit/ui verify && pnpm --filter @jankrajewskiit/data verify && pnpm --filter @jankrajewskiit/demo verify"
   }
 }

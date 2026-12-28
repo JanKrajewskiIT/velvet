@@ -8,7 +8,7 @@
     "type": "git",
     "url": "git+https://github.com/JanKrajewskiIT/VelvetI18n.git"
   },
-  "packageManager": "npm@12.2.2",
+  "packageManager": "pnpm@12.31.0",
   "keywords": [
     "solidjs",
     "i18n",
@@ -33,8 +33,8 @@
     "access": "public"
   },
   "peerDependencies": {
-    "@solidjs/web": "^2",
-    "solid-js": "^2"
+    "@solidjs/web": "catalog:",
+    "solid-js": "catalog:"
   },
   "scripts": {
     "verify": "npm run toolchain && npm run editor:check && npm run format:check && npm run typecheck && npm run lint && npm run quality:check && npm run build && npm run verify:pkg",
@@ -60,25 +60,25 @@
     "quality:check": "npm run architecture:check && npm run duplicates:report && npm run deps:strict"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
-    "@jankrajewskiit/configs": "*",
-    "@solidjs/web": "^2.0.3",
-    "@types/node": "^26.6.6",
-    "@typescript/native": "npm:typescript@^7.0.2",
-    "eslint": "^10.15.0",
-    "husky": "^9.1.7",
-    "knip": "^6.48.0",
-    "lint-staged": "^17.6.2",
-    "prettier": "^3.10.1",
-    "publint": "^0.3.25",
-    "solid-js": "^2.0.3",
-    "typescript": "npm:@typescript/typescript6@~6.0.2",
-    "vite": "^8.3.8",
-    "dependency-cruiser": "^18.9.0",
-    "jscpd": "~5.4.3"
+    "@arethetypeswrong/cli": "catalog:",
+    "@jankrajewskiit/configs": "workspace:*",
+    "@solidjs/web": "catalog:",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "eslint": "catalog:",
+    "husky": "catalog:",
+    "knip": "catalog:",
+    "lint-staged": "catalog:",
+    "prettier": "catalog:",
+    "publint": "catalog:",
+    "solid-js": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "dependency-cruiser": "catalog:",
+    "jscpd": "catalog:"
   },
   "overrides": {
-    "eslint": "$eslint"
+    "eslint": "catalog:"
   },
   "prettier": "@jankrajewskiit/configs/prettier"
 }

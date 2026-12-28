@@ -114,16 +114,16 @@
     "quality:check": "npm run architecture:check && npm run duplicates:report && npm run deps:strict"
   },
   "peerDependencies": {
-    "@solidjs/web": "^2",
-    "web-vitals": "^6.2.3",
-    "eslint": "^10.15.0",
-    "lint-staged": "^17.6.2",
-    "prettier": "^3.10.1",
-    "solid-js": "^2",
-    "stylelint": "^18.1.0",
-    "stylelint-config-standard": "^41.1.0",
-    "typescript": ">=6.0.0 <6.1.0",
-    "vite": "^8.3.8"
+    "@solidjs/web": "catalog:",
+    "web-vitals": "catalog:",
+    "eslint": "catalog:",
+    "lint-staged": "catalog:",
+    "prettier": "catalog:",
+    "solid-js": "catalog:",
+    "stylelint": "catalog:",
+    "stylelint-config-standard": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
   },
   "peerDependenciesMeta": {
     "web-vitals": {
@@ -152,38 +152,38 @@
     }
   },
   "overrides": {
-    "eslint": "$eslint"
+    "eslint": "catalog:"
   },
   "dependencies": {
-    "@eslint/compat": "^2.1.1",
-    "@eslint/js": "^10.0.1",
-    "@solidjs/vite-plugin": "^3.0.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-css-modules": "^2.12.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
-    "eslint-plugin-solid": "^0.20.1",
-    "eslint-plugin-unused-imports": "^4.4.1",
-    "globals": "^17.14.0",
-    "typescript-eslint": "8.72.2",
-    "vite-plugin-dts": "^5.1.2"
+    "@eslint/compat": "catalog:",
+    "@eslint/js": "catalog:",
+    "@solidjs/vite-plugin": "catalog:",
+    "eslint-config-prettier": "catalog:",
+    "eslint-plugin-css-modules": "catalog:",
+    "eslint-plugin-jsx-a11y": "catalog:",
+    "eslint-plugin-simple-import-sort": "catalog:",
+    "eslint-plugin-solid": "catalog:",
+    "eslint-plugin-unused-imports": "catalog:",
+    "globals": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vite-plugin-dts": "catalog:"
   },
   "devDependencies": {
-    "web-vitals": "^6.2.3",
-    "@types/node": "^26.6.6",
-    "@typescript/native": "npm:typescript@7.0.2",
-    "eslint": "^10.15.0",
-    "husky": "^9.1.7",
-    "knip": "^6.47.0",
-    "lint-staged": "^17.6.2",
-    "prettier": "^3.10.1",
-    "publint": "^0.3.25",
-    "typescript": "npm:@typescript/typescript6@~6.0.2",
-    "vite": "^8.3.8",
-    "dependency-cruiser": "^18.9.0",
-    "jscpd": "~5.4.3"
+    "web-vitals": "catalog:",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "eslint": "catalog:",
+    "husky": "catalog:",
+    "knip": "catalog:",
+    "lint-staged": "catalog:",
+    "prettier": "catalog:",
+    "publint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "dependency-cruiser": "catalog:",
+    "jscpd": "catalog:"
   },
-  "packageManager": "npm@12.2.2",
+  "packageManager": "pnpm@12.31.0",
   "bin": {
     "configs-bundle-report": "./scripts/report-bundle.mjs",
     "configs-package-styles": "./scripts/package-styles.mjs",
