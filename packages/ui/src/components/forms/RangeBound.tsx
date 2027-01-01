@@ -36,14 +36,12 @@ export const RangeBound = (props: RangeBoundProps) => {
   const [text, setText] = createSignal('');
   const shown = () => (focused() ? text() : formatted(props.value));
   const invalidText = () => text().trim() !== '' && parseDecimal(text().replace(/[\s\u00a0]/gu, '')) === undefined;
-  createEffect(
-    () => props.resetKey,
-    () => {
-      setFocused(false);
-      setText('');
-      props.onValidityChange?.(false);
-    },
-  );
+  const resetKey = createMemo(() => props.resetKey);
+  createEffect(resetKey, () => {
+    setFocused(false);
+    setText('');
+    props.onValidityChange?.(false);
+  });
 
   const commit = () => {
     if (props.disabled) return;

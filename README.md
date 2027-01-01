@@ -25,4 +25,6 @@ pnpm run verify
 
 Pull requests and pushes to `main` run `.github/workflows/ci.yml`, which installs the workspace once with pnpm and then runs each package `verify` script.
 
+A `v*` tag runs `.github/workflows/publish.yml` from the workspace root. The workflow checks that all seven packages share the tag version, verifies the workspace with pnpm, writes a CycloneDX SBOM from `pnpm-lock.yaml`, packs the six public packages, signs the archives, and publishes them to GitHub Packages. `pnpm pack` rewrites `catalog:` and `workspace:*` to the versions declared in this workspace. `@jankrajewskiit/demo` stays private.
+
 The demo package in this workspace uses Solid 2 and the 3.31 library line. That upgrade lives only on this monorepo branch.

@@ -89,14 +89,14 @@ export const DataGrid = <T extends object>(props: DataGridProps<T>): JSX.Element
     keyOf,
   });
   const expansion = createGridExpansion(sourceKeys.keys, () => p.dataKey);
-  const [getWindow, setWindow] = createSignal<GridWindow>();
+  let gridWindow: GridWindow | undefined;
   const active = createGridActiveCell<T>({
     getGrid: gridElement,
     cols: view.cols,
     view: view.rows,
     rows: () => p.rows,
     keyOf,
-    ensureVisible: (index) => getWindow()?.ensureVisible(index),
+    ensureVisible: (index) => gridWindow?.ensureVisible(index),
     onRowsChange: (rows, change) => p.onRowsChange?.(rows, change),
     onEditError: (error, change) => p.onEditError?.(error, change),
     invalidNumberText: () => p.invalidNumberText ?? translate('velvetData.dataGrid.invalidNumber'),
@@ -115,7 +115,7 @@ export const DataGrid = <T extends object>(props: DataGridProps<T>): JSX.Element
     active: active.cell,
     edit: active.edit,
   });
-  setWindow(window);
+  gridWindow = window;
   const onKey = createGridKeyboard<T>({
     active,
     selection,

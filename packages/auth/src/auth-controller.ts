@@ -47,6 +47,7 @@ export const createAuthContextValue = (config: Accessor<OidcAuthConfig>): AuthCo
   let disposed = false;
   let eventEpoch = 0;
   let renewalRun = 0;
+  let renewalGeneration: number | undefined;
   onCleanup(() => {
     disposed = true;
   });
@@ -72,6 +73,7 @@ export const createAuthContextValue = (config: Accessor<OidcAuthConfig>): AuthCo
       return;
     }
     const cleanupError = outcome.fallbackError === undefined ? null : toErrorMessage(outcome.fallbackError);
+    renewalGeneration = getSignOutChannel(plan.config.authority, plan.config.clientId).generation();
     commit(() => ({ ...authenticated(outcome.user), error: cleanupError }));
   };
 
@@ -85,6 +87,9 @@ export const createAuthContextValue = (config: Accessor<OidcAuthConfig>): AuthCo
       next = unauthenticated(toErrorMessage(error));
     }
     if (eventEpoch === startedEpoch) {
+      if (next.user !== null) {
+        renewalGeneration = getSignOutChannel(plan.config.authority, plan.config.clientId).generation();
+      }
       commit(() => next);
     }
   };
@@ -102,11 +107,16 @@ export const createAuthContextValue = (config: Accessor<OidcAuthConfig>): AuthCo
       return undefined;
     }
     const signOutChannel = getSignOutChannel(authority, clientId);
+    renewalGeneration = signOutChannel.generation();
+    const renewalEventsInvalidated = (): boolean =>
+      renewalGeneration !== undefined && signOutChannel.generation() !== renewalGeneration;
 
     const unsubscribeEvents = subscribeToSessionEvents(manager, {
       // Events caused by the off-component getter must not leak into this provider's state.
+      // Renewal events that finish after a sign-out must not restore the session or its error.
       onUserLoaded: (user) => {
-        if (!isExternalOperationPending(manager)) {
+        if (!isExternalOperationPending(manager) && !renewalEventsInvalidated()) {
+          renewalGeneration = signOutChannel.generation();
           commitEvent(() => authenticated(user));
         }
       },
@@ -118,7 +128,7 @@ export const createAuthContextValue = (config: Accessor<OidcAuthConfig>): AuthCo
         signOutChannel.publish();
       },
       onSilentRenewError: (error) => {
-        if (!isExternalOperationPending(manager)) {
+        if (!isExternalOperationPending(manager) && !renewalEventsInvalidated()) {
           commitEvent((previous) => ({ ...previous, error: toErrorMessage(error) }));
         }
       },
@@ -180,6 +190,7 @@ export const createAuthContextValue = (config: Accessor<OidcAuthConfig>): AuthCo
       const manager = getAuthUserManager(resolved);
       const signOutChannel = getSignOutChannel(resolved.authority, resolved.clientId);
       const generation = signOutChannel.generation();
+      renewalGeneration = generation;
       isInvalidatedBySignOut = () => signOutChannel.generation() !== generation;
 
       const user = await withTimeout(manager.signinSilent(), resolved.timeoutMs, AUTH_TIMEOUT_MESSAGES.silentRenewal);

@@ -20,6 +20,9 @@
     "build:packages": "pnpm --filter @jankrajewskiit/reactive build && pnpm --filter @jankrajewskiit/i18n build && pnpm --filter @jankrajewskiit/auth build && pnpm --filter @jankrajewskiit/ui build && pnpm --filter @jankrajewskiit/data build && pnpm --filter @jankrajewskiit/demo build:release",
     "typecheck": "pnpm -r --if-present run typecheck",
     "typecheck:packages": "pnpm --filter @jankrajewskiit/configs --filter @jankrajewskiit/reactive --filter @jankrajewskiit/i18n --filter @jankrajewskiit/auth --filter @jankrajewskiit/ui --filter @jankrajewskiit/data --filter @jankrajewskiit/demo typecheck",
-    "verify": "pnpm --filter @jankrajewskiit/configs verify && pnpm --filter @jankrajewskiit/reactive verify && pnpm --filter @jankrajewskiit/i18n verify && pnpm --filter @jankrajewskiit/auth verify && pnpm --filter @jankrajewskiit/ui verify && pnpm --filter @jankrajewskiit/data verify && pnpm --filter @jankrajewskiit/demo verify"
+    "verify": "pnpm --filter @jankrajewskiit/configs verify && pnpm --filter @jankrajewskiit/reactive verify && pnpm --filter @jankrajewskiit/i18n verify && pnpm --filter @jankrajewskiit/auth verify && pnpm --filter @jankrajewskiit/ui verify && pnpm --filter @jankrajewskiit/data verify && pnpm --filter @jankrajewskiit/demo verify",
+    "release:check": "node scripts/check-release-versions.mjs",
+    "release:pack": "node scripts/pack-release.mjs",
+    "release:sbom": "pnpm sbom --sbom-format cyclonedx --sbom-spec-version 1.6 --lockfile-only --out .artifacts/sbom/pnpm-sbom.cdx.json"
   }
 }

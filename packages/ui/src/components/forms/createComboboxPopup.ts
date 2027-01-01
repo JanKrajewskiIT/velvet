@@ -23,13 +23,14 @@ export interface ComboboxPopup {
 export const createComboboxPopup = (
   idOverride: Accessor<string | undefined>,
   options: Accessor<readonly SelectOption[]>,
+  ownedOpen?: readonly [Accessor<boolean>, Setter<boolean>],
 ): ComboboxPopup => {
   const autoId = createUniqueId();
   const id = () => idOverride() ?? autoId;
   const listId = () => `${id()}-list`;
   const optionId = (index: number) => `${listId()}-${index}`;
 
-  const [open, setOpen] = createSignal(false);
+  const [open, setOpen] = ownedOpen ?? createSignal(false);
   const [activeKey, setActiveKey] = createSignal<string>();
   const active = () => {
     const key = activeItemKey(

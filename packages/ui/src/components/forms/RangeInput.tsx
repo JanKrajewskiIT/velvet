@@ -145,7 +145,9 @@ export const RangeInput = (props: RangeInputProps) => {
             ref={(element) => {
               firstInput = element;
             }}
-            onValidityChange={(invalid) => setInvalidBounds((current) => ({ ...current, min: invalid }))}
+            onValidityChange={(invalid) =>
+              setInvalidBounds((current) => (current.min === invalid ? current : { ...current, min: invalid }))
+            }
             id={`${id()}-min`}
             value={range().min}
             onCommit={commit('min')}
@@ -157,7 +159,9 @@ export const RangeInput = (props: RangeInputProps) => {
           </Text>
           <RangeBound
             {...shared()}
-            onValidityChange={(invalid) => setInvalidBounds((current) => ({ ...current, max: invalid }))}
+            onValidityChange={(invalid) =>
+              setInvalidBounds((current) => (current.max === invalid ? current : { ...current, max: invalid }))
+            }
             value={range().max}
             onCommit={commit('max')}
             placeholder={toLabel()}
