@@ -1,0 +1,123 @@
+{
+  "name": "@jankrajewskiit/data",
+  "version": "3.31.1",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JanKrajewskiIT/velvetdata.git"
+  },
+  "exports": {
+    "./bare": {
+      "types": "./dist/bare.d.mts",
+      "import": "./dist/bare.mjs"
+    },
+    "./styles/*": {
+      "types": "./styles.d.ts",
+      "default": "./dist/styles/presets/*.css"
+    },
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./tradingview": {
+      "types": "./dist/tradingview.d.mts",
+      "import": "./dist/tradingview.mjs"
+    },
+    "./styles": {
+      "types": "./styles.d.ts",
+      "default": "./dist/velvet-data.css"
+    }
+  },
+  "types": "./dist/index.d.mts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "packageManager": "pnpm@12.31.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "files": [
+    "dist/**/*",
+    "styles.d.ts"
+  ],
+  "scripts": {
+    "prepublishOnly": "npm run verify",
+    "build": "tsc -b && vite build && node scripts/packageStyles.mjs",
+    "typecheck": "tsc -b",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:css": "stylelint \"src/**/*.css\" --max-warnings 0",
+    "lint:css:fix": "stylelint \"src/**/*.css\" --fix --max-warnings 0",
+    "verify": "npm run toolchain && npm run editor:check && npm run format:check && npm run lint && npm run quality:check && npm run lint:css && npm run build && npm run verify:pkg && npm run size",
+    "verify:pkg": "npm run verify:types && publint --strict && attw --pack . --entrypoints . ./bare ./tradingview --profile esm-only",
+    "size": "size-limit",
+    "prepare": "husky",
+    "toolchain": "configs-toolchain",
+    "audit:deps": "configs-audit",
+    "prebuild": "npm run toolchain",
+    "verify:types": "tsc -p tsconfig.declarations.json",
+    "editor:sync": "configs-editor --write",
+    "editor:check": "configs-editor",
+    "deps:check": "knip --no-exit-code --reporter json",
+    "deps:strict": "configs-unused",
+    "architecture:check": "configs-architecture",
+    "duplicates:report": "configs-duplicates",
+    "quality:check": "npm run architecture:check && npm run duplicates:report && npm run deps:strict"
+  },
+  "peerDependencies": {
+    "@jankrajewskiit/i18n": "workspace:*",
+    "@jankrajewskiit/ui": "workspace:*",
+    "@solidjs/web": "catalog:",
+    "lightweight-charts": "catalog:",
+    "solid-js": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "lightweight-charts": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "catalog:",
+    "@jankrajewskiit/configs": "workspace:*",
+    "@jankrajewskiit/i18n": "workspace:*",
+    "@jankrajewskiit/ui": "workspace:*",
+    "@size-limit/file": "catalog:",
+    "@solidjs/web": "catalog:",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "eslint": "catalog:",
+    "husky": "catalog:",
+    "knip": "catalog:",
+    "lightweight-charts": "catalog:",
+    "lint-staged": "catalog:",
+    "prettier": "catalog:",
+    "publint": "catalog:",
+    "size-limit": "catalog:",
+    "solid-js": "catalog:",
+    "stylelint": "catalog:",
+    "stylelint-config-standard": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "dependency-cruiser": "catalog:",
+    "jscpd": "catalog:"
+  },
+  "size-limit": [
+    {
+      "path": "dist/**/*.mjs",
+      "limit": "100 kB",
+      "name": "Published JavaScript (all modules)"
+    },
+    {
+      "path": "dist/velvet-data.css",
+      "limit": "50 kB"
+    }
+  ],
+  "description": "Advanced SolidJS data components composed from Velvet UI.",
+  "overrides": {
+    "eslint": "catalog:"
+  }
+}

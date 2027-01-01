@@ -7,14 +7,47 @@ on:
     branches:
       - main
   workflow_dispatch: {}
-jobs:
-  verify:
-    uses: ./.github/workflows/verify.yml
-    permissions:
-      contents: read
-      packages: read
-    secrets:
-      NPM_READ_TOKEN: ${{ secrets.NPM_READ_TOKEN || secrets.GHCR_TOKEN }}
-      CONFIGS_READ_TOKEN: ${{ secrets.CONFIGS_READ_TOKEN }}
 permissions:
   contents: read
+  packages: read
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com
+          scope: '@jankrajewskiit'
+      - name: Select declared pnpm
+        run: npm install --global "$(node -p "require('./package.json').packageManager")" --ignore-scripts --registry https://registry.npmjs.org
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+        env:
+          GHCR_TOKEN: ${{ secrets.NPM_READ_TOKEN || secrets.GHCR_TOKEN || github.token }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_READ_TOKEN || secrets.GHCR_TOKEN || github.token }}
+      - name: Verify workspace packages
+        run: pnpm run verify
+        env:
+          GHCR_TOKEN: ${{ secrets.NPM_READ_TOKEN || secrets.GHCR_TOKEN || github.token }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_READ_TOKEN || secrets.GHCR_TOKEN || github.token }}
+      - name: Upload demo SPA runtime context
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: velvet-spa
+          path: packages/demo/.deployment/spa/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+  image:
+    needs: verify
+    uses: JanKrajewskiIT/velvetconfigs/.github/workflows/build-spa.yml@ad587f572dab1149288acf3f8001a7ea6ea9e225 # v3.21.0
+    permissions:
+      contents: read

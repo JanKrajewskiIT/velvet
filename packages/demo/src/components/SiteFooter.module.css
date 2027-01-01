@@ -1,0 +1,13 @@
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 48px 0 64px;
+  color: var(--fg-tertiary);
+}
+
+.inner {
+  composes: wrap from '../styles/shared.module.css';
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}

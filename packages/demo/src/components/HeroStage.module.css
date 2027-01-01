@@ -1,0 +1,64 @@
+.stage {
+  position: relative;
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    120% 80% at 100% 0%,
+    color-mix(in oklab, var(--velvet-500) 14%, transparent),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.bento {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(min-content, 1fr);
+  gap: 16px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.panel {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-card);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.centered {
+  align-items: center;
+}
+
+.panelTitle {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (width <= 720px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

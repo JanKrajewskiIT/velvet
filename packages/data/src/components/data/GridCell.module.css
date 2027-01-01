@@ -1,0 +1,70 @@
+.root {
+  composes: cell from '../../styles/shared/gridSurface.module.css';
+  outline: none;
+  cursor: cell;
+
+  &[data-active],
+  &[data-editing] {
+    --data-grid-cell-focus-shadow: var(--focus-ring-inset);
+
+    box-shadow: var(--data-grid-cell-focus-shadow);
+  }
+
+  &[data-editing] {
+    padding: 0;
+    overflow: visible;
+    z-index: var(--z-dropdown);
+  }
+
+  &[data-numeric] {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-thick) solid var(--border-focus);
+    outline-offset: calc(-1 * var(--border-width-thick));
+  }
+}
+
+.value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.customValue {
+  composes: value;
+  display: flex;
+  align-items: center;
+
+  &[data-numeric] {
+    justify-content: flex-end;
+  }
+}
+
+.root .expander {
+  --button-context-ghost-fg: var(--fg-tertiary);
+  --button-context-ghost-bg-hover: transparent;
+
+  flex: none;
+  margin-inline: calc(-1 * var(--space-1)) var(--space-1);
+  border-radius: var(--radius-sm);
+  transition:
+    transform var(--motion-fast),
+    color var(--motion-fast),
+    background-color var(--motion-fast);
+
+  &[aria-expanded='true'] {
+    --button-context-ghost-fg: var(--fg-brand);
+
+    transform: rotate(90deg);
+  }
+
+  &:hover {
+    --button-context-ghost-fg: var(--fg-primary);
+    --button-context-ghost-bg-hover: var(--bg-pressed);
+  }
+}

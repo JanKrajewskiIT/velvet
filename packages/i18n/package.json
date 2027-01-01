@@ -1,0 +1,84 @@
+{
+  "name": "@jankrajewskiit/i18n",
+  "version": "3.31.1",
+  "description": "Type-safe, reactive internationalization for SolidJS.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JanKrajewskiIT/VelvetI18n.git"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "keywords": [
+    "solidjs",
+    "i18n",
+    "internationalization",
+    "typescript",
+    "icu-messageformat"
+  ],
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "catalog:",
+    "solid-js": "catalog:"
+  },
+  "scripts": {
+    "verify": "npm run toolchain && npm run editor:check && npm run format:check && npm run typecheck && npm run lint && npm run quality:check && npm run build && npm run verify:pkg",
+    "verify:pkg": "npm run verify:types && publint --strict && attw --pack . --entrypoints . --profile esm-only",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit --emitDeclarationOnly false && tsc -p tsconfig.node.json",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepublishOnly": "npm run verify",
+    "prepare": "husky",
+    "toolchain": "configs-toolchain",
+    "audit:deps": "configs-audit",
+    "prebuild": "npm run toolchain",
+    "verify:types": "tsc -p tsconfig.declarations.json",
+    "editor:sync": "configs-editor --write",
+    "editor:check": "configs-editor",
+    "deps:check": "knip --no-exit-code --reporter json",
+    "deps:strict": "configs-unused",
+    "architecture:check": "configs-architecture",
+    "duplicates:report": "configs-duplicates",
+    "quality:check": "npm run architecture:check && npm run duplicates:report && npm run deps:strict"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "catalog:",
+    "@jankrajewskiit/configs": "workspace:*",
+    "@solidjs/web": "catalog:",
+    "@types/node": "catalog:",
+    "@typescript/native": "catalog:",
+    "eslint": "catalog:",
+    "husky": "catalog:",
+    "knip": "catalog:",
+    "lint-staged": "catalog:",
+    "prettier": "catalog:",
+    "publint": "catalog:",
+    "solid-js": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "dependency-cruiser": "catalog:",
+    "jscpd": "catalog:"
+  },
+  "overrides": {
+    "eslint": "catalog:"
+  },
+  "prettier": "@jankrajewskiit/configs/prettier"
+}

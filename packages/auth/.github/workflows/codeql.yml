@@ -1,0 +1,17 @@
+name: CodeQL
+
+on:
+  schedule:
+    - cron: '41 6 * * 2'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  analysis:
+    uses: JanKrajewskiIT/velvetconfigs/.github/workflows/codeql-analysis.yml@ad587f572dab1149288acf3f8001a7ea6ea9e225 # v3.21.0
+    permissions:
+      actions: read
+      contents: read
+      security-events: write

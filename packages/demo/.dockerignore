@@ -1,0 +1,17 @@
+node_modules
+dist
+.deployment
+.artifacts
+.git
+.github
+.husky
+.vscode
+.idea
+.agents
+.claude
+.codex
+.cursor
+.npmrc
+.env*
+*.md
+*.log

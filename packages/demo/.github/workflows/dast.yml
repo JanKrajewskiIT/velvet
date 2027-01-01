@@ -1,0 +1,22 @@
+name: Staging DAST
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options:
+          - baseline
+          - full
+          - api
+        default: baseline
+        required: true
+        description: Scan the allowlisted staging host; full/api are active scans.
+permissions:
+  contents: read
+jobs:
+  scan:
+    uses: JanKrajewskiIT/velvetconfigs/.github/workflows/security-dast.yml@ad587f572dab1149288acf3f8001a7ea6ea9e225 # v3.21.0
+    with:
+      mode: ${{ inputs.mode }}
+    secrets:
+      CONFIGS_READ_TOKEN: ${{ secrets.CONFIGS_READ_TOKEN }}
