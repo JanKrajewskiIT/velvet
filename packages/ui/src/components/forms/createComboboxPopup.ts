@@ -30,7 +30,9 @@ export const createComboboxPopup = (
   const listId = () => `${id()}-list`;
   const optionId = (index: number) => `${listId()}-${index}`;
 
-  const [open, setOpen] = ownedOpen ?? createSignal(false);
+  const [createdOpen, setCreatedOpen] = createSignal(false);
+  const open = ownedOpen?.[0] ?? createdOpen;
+  const setOpen = ownedOpen?.[1] ?? setCreatedOpen;
   const [activeKey, setActiveKey] = createSignal<string>();
   const active = () => {
     const key = activeItemKey(

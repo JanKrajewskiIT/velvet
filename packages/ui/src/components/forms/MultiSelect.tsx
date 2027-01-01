@@ -53,8 +53,7 @@ export const MultiSelect = (props: MultiSelectProps) => {
   };
   const removeLabel = (label: string) =>
     p.removeLabel?.(label) ?? translate('velvet.forms.multiSelect.removeItem', { label });
-  const openState = createSignal(false);
-  const [open, setOpen] = openState;
+  const [open, setOpen] = createSignal(false);
 
   const [selected, setSelected] = createControllable<string[]>({
     value: () => p.value,
@@ -70,7 +69,7 @@ export const MultiSelect = (props: MultiSelectProps) => {
   const options = createComboboxOptions({ options: () => p.options, loadOptions: () => p.loadOptions }, query, open);
   const { remote } = options;
   const { available, isFull, labelOf, remember } = createMultiSelectEntries(p, options, selected, query);
-  const popup = createComboboxPopup(() => p.id, available, openState);
+  const popup = createComboboxPopup(() => p.id, available, [open, setOpen]);
   const { id, listId, active, setActive, floating } = popup;
 
   const close = () => {

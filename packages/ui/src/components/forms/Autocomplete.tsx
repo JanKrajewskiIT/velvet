@@ -44,8 +44,7 @@ export const Autocomplete = (props: AutocompleteProps) => {
   const validation = createFormValidation();
   const customLabel = (text: string) =>
     p.customLabel?.(text) ?? translate('velvet.forms.autocomplete.customLabel', { text });
-  const openState = createSignal(false);
-  const [open, setOpen] = openState;
+  const [open, setOpen] = createSignal(false);
 
   const [value, setValue] = createControllable<string | null>({
     value: () => p.value,
@@ -100,7 +99,7 @@ export const Autocomplete = (props: AutocompleteProps) => {
     if (showCustom()) options.push({ value: 'custom', label: customLabel(customText()) });
     return options;
   });
-  const popup = createComboboxPopup(() => p.id, navigation, openState);
+  const popup = createComboboxPopup(() => p.id, navigation, [open, setOpen]);
   const { id, listId, active, setActive } = popup;
   const pickCustom = () => {
     if (p.disabled || !open() || !showCustom()) return;
