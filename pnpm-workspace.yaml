@@ -45,3 +45,17 @@ overrides:
   '@solidjs/signals': 'catalog:'
   '@typescript/native': 'catalog:'
   eslint: 'catalog:'
+
+# pnpm 12.31.0 applies a built-in 1440-minute minimumReleaseAge. These lockfile
+# versions are current latest and were published inside that window.
+minimumReleaseAgeExclude:
+  - '@csstools/css-calc@3.4.5'
+  - '@csstools/css-parser-algorithms@4.0.4'
+  - '@csstools/css-syntax-patches-for-csstree@1.1.18'
+  - '@csstools/media-query-list-parser@5.0.4'
+  - '@csstools/selector-specificity@6.0.2'
+  - ignore@7.0.19
+  - js-yaml@5.7.0
+  - lru-cache@11.6.9
+  - minimatch@11.0.33
+  - seroval@1.9.14
